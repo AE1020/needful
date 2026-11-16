@@ -436,7 +436,11 @@ typedef enum {
 
     template<class To, class From>
     struct NocastConvert<To, From, /*IntToPtr*/ true> {
-        static To Do_Conversion(From) { return static_cast<To>(nullptr); }
+        static To Do_Conversion(From f) {  /* C keeps f's value: only 0 ok */
+            NEEDFUL_ASSERT(f == 0);
+            static_cast<void>(f);
+            return static_cast<To>(nullptr);
+        }
     };
 
     template<class To, class From>  /* pointer-to-pointer via C-style */
