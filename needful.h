@@ -439,7 +439,13 @@ typedef enum {
 
     template<class To, class From>  /* pointer-to-pointer via C-style */
     struct NocastConvert<To*, From*, /*IntToPtr*/ false> {
-        static To* Do_Conversion(From* f) { return (To*)(f); }
+        static To* Do_Conversion(From* f) {
+            static_assert(
+                std::is_const<To>::value || !std::is_const<From>::value,
+                "nocast won't cast away const (C warns, too): use m_cast()"
+            );
+            return (To*)(f);
+        }
     };
 
   #if defined(_MSC_VER)  /* aggregate, so no ctor: /setup#c4623 */
