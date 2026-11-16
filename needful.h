@@ -368,6 +368,10 @@ typedef enum {
     _stmt_ needful_postfix_extract_result; \
     Needful_Assert_Not_Failing()
 
+/* The `for` only scopes the declaration, and runs once.  But being a loop,
+** `break` or `continue` in the handler exit *it*, and not any loop of yours
+** enclosing it: use `goto` or `return`.  /result#catch-is-a-loop
+*/
 #define needful_catch_if_failed(_decl_) \
     /* _stmt_ */ needful_postfix_extract_result; /* v-- see docs RE:_once_ */ \
     for (_decl_ = Needful_Get_Failure(), \
