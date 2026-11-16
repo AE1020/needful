@@ -369,9 +369,11 @@ typedef enum {
     Needful_Assert_Not_Failing()
 
 #define needful_catch_if_failed(_decl_) \
-    /* _stmt_ */ needful_postfix_extract_result; /* v-- see docs RE:_once */ \
-    for (_decl_ = Needful_Get_Failure(), *_once = NEEDFUL_NULLPTR; \
-            !_once; ++_once) \
+    /* _stmt_ */ needful_postfix_extract_result; /* v-- see docs RE:_once_ */ \
+    for (_decl_ = Needful_Get_Failure(), \
+            *_needful_slot_ = NEEDFUL_NULLPTR, \
+            **_needful_once_ = NEEDFUL_NULLPTR; \
+            !_needful_once_; _needful_once_ = &_needful_slot_) \
       if (Needful_Test_And_Clear_Failure()) /* allow else clause to attach */
         /* {body} implicitly picked up after macro by for, decl is scoped */
 
