@@ -885,8 +885,10 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
 #define NEEDFUL_STATIC_IGNORE(expr) /* https://stackoverflow.com/q/53923706 */ \
     struct NEEDFUL_UNIQUE_NAME(needful_noop_)  /* caller supplies semicolon */
 
-#if !defined(__cplusplus) \
-    && defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
+#if defined(__cplusplus)  /* else a false one passes w/o NEEDFUL_CPP_ENHANCED */
+    #define NEEDFUL_STATIC_ASSERT(...) /* variadic: commas in templates */ \
+        static_assert((__VA_ARGS__), #__VA_ARGS__)
+#elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
     #define NEEDFUL_STATIC_ASSERT(cond) \
         _Static_assert((cond), #cond)
 #else
