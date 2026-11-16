@@ -867,8 +867,8 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
 
 /****[[ STATIC_ASSERT, STATIC_IGNORE, STATIC_FAIL ]]**************************
 **
-** STATIC_ASSERT uses _Static_assert in C11 and enhanced C++; it is a no-op in
-** earlier C. STATIC_FAIL still fails earlier C builds, without a message.
+** STATIC_ASSERT is _Static_assert in C11 and static_assert in C++; it is a
+** no-op in earlier C. STATIC_FAIL still fails earlier C, without a message.
 ** ASSERT_LVALUE rejects temporaries; DECLTYPE checks support comment macros.
 */
 
