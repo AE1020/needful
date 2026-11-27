@@ -105,22 +105,25 @@
 **
 ****[[ BEFORE YOU INCLUDE ]]**************************************************
 **
-** [A] Define `NEEDFUL_ASSERT(expr)` and/or `NEEDFUL_ABORT()` to reroute them.
-**     Otherwise they default to `assert()` and `abort()`--and only then are
-**     <assert.h> and <stdlib.h> included.
+** [A] Override NEEDFUL_ASSERT_HOOK(expr, text) or NEEDFUL_ABORT_HOOK() before
+**     including to customize failure reporting.  The defaults use <assert.h>
+**     and <stdlib.h>.  (The NEEDFUL_CPP_ENHANCED version of NEEDFUL_ASSERT
+**     ensures you don't pass a C string literal accidentally w/o negation.)
 */
 
 #ifndef NEEDFUL_H_INCLUDED  /* "include guard" allows multiple #includes */
 #define NEEDFUL_H_INCLUDED
 
-#if !defined(NEEDFUL_ASSERT)  /* See [A] above */
+#if !defined(NEEDFUL_ASSERT_HOOK)  /* See [A] above */
     #include <assert.h>
-    #define NEEDFUL_ASSERT(expr)  assert(expr)
+    #define NEEDFUL_ASSERT_HOOK(expr,text)  assert(expr)
 #endif
+#define NEEDFUL_ASSERT(expr)     NEEDFUL_ASSERT_HOOK((expr), #expr)
+#define NEEDFUL_ASSERT_MSG(msg)  NEEDFUL_ASSERT_HOOK(!(msg), #msg)
 
-#if !defined(NEEDFUL_ABORT)  /* See [A] above */
+#if !defined(NEEDFUL_ABORT_HOOK)  /* See [A] above */
     #include <stdlib.h>
-    #define NEEDFUL_ABORT()  abort()
+    #define NEEDFUL_ABORT_HOOK()  abort()
 #endif
 
 
@@ -245,7 +248,7 @@ typedef enum {
     do { if (needful_is_none(_expr_)) { return needful_none; } } while (0)
 
 #define needful_abort_if_none(_expr_) \
-    do { if (needful_is_none(_expr_)) { NEEDFUL_ABORT(); } } while (0)
+    do { if (needful_is_none(_expr_)) { NEEDFUL_ABORT_HOOK(); } } while (0)
 
 /* NDEBUG compiles asserts away, so _expr_ is evaluated into a local instead of
 ** sitting inside NEEDFUL_ASSERT()--callers write assignments in it.
@@ -291,7 +294,7 @@ typedef enum {
     } while (0)
 
 #define needful_abort_if_not_okay(_expr_) \
-    do { if (! needful_is_okay(_expr_)) { NEEDFUL_ABORT(); } } while (0)
+    do { if (! needful_is_okay(_expr_)) { NEEDFUL_ABORT_HOOK(); } } while (0)
 
 #define needful_assert_okay(_expr_) do { /* _expr_ runs even under NDEBUG */ \
     int _needful_was_okay_ = needful_is_okay(_expr_) ? 1 : 0; \
@@ -738,7 +741,7 @@ typedef enum {
 
     #define Assert_Corrupted_If_Needful(var) do { \
         if (*(unsigned char*)(&(var)) != 0xBD)  /* cheap check vs. loop */ \
-            NEEDFUL_ASSERT(!"Expected variable to be corrupt and it was not"); \
+            NEEDFUL_ASSERT_MSG("Expected variable to be corrupt and it was not"); \
     } while (0)
 #endif
 
@@ -830,19 +833,19 @@ typedef enum {
 #endif
 
 #define needful_unreachable  do { \
-    NEEDFUL_ASSERT(!"unreachable"); \
+    NEEDFUL_ASSERT_MSG("unreachable"); \
     needful_builtin_unreachable; \
     return needful_nocast_0; \
   } while (0)
 
 #define needful_unreachable_void  do { \
-    NEEDFUL_ASSERT(!"unreachable"); \
+    NEEDFUL_ASSERT_MSG("unreachable"); \
     needful_builtin_unreachable; \
     return; \
   } while (0)
 
 #define needful_unreachable_struct(T)  do { \
-    NEEDFUL_ASSERT(!"unreachable"); \
+    NEEDFUL_ASSERT_MSG("unreachable"); \
     needful_builtin_unreachable; \
     return (T)needful_struct_0; \
   } while (0)
@@ -868,7 +871,7 @@ typedef enum {
 #endif
 
 NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
-    NEEDFUL_ASSERT(!"dead_end");
+    NEEDFUL_ASSERT_MSG("dead_end");
     needful_builtin_unreachable;
 }
 
