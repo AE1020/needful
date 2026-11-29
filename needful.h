@@ -181,7 +181,7 @@ typedef enum {
 **
 **     char* buf = infallible Try_Allocate(size);  // asserts in debug
 **
-** Option(T) converts implicitly to Fallible(T); `fallible` converts back.
+** Option(T) converts implicitly to Fallible(T); `opt` gives back the raw T.
 ** FallibleVar(T) is the same type for non-return positions (the must-use
 ** annotation is only legal on return types).  Enforcement varies by
 ** compiler: /fallible#enforcement
@@ -221,7 +221,6 @@ typedef enum {
 #define NeedfulFallibleVar(T)  T  /* locals, parameters, members, typedefs */
 
 #define needful_infallible  /* no-op in C build */
-#define needful_fallible  /* no-op in C build; Fallible(T) => Option(T) */
 
 
 /****[[ NONE-REACTIVE MACROS: THE Fallible(T) DISCHARGE VOCABULARY ]]*********
@@ -1037,7 +1036,6 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
     #define Fallible /* (T) */              NeedfulFallible
     #define FallibleVar /* (T) */           NeedfulFallibleVar
     #define infallible /* ... */            needful_infallible
-    #define fallible /* ... */              needful_fallible
 
     #define is_none /* (expr) */            needful_is_none
     #define return_if_none /* (expr) */     needful_return_if_none
