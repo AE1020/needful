@@ -1,6 +1,6 @@
 # Needful
 
-**Rust-grade type checking for C, at zero runtime cost.**
+**Rust-like type checking for C, at zero runtime cost.**
 
 [`needful.h`][needful-h-raw] is a single header that brings `Option(T)`,
 `Result(T)`, non-null `Need(T)`, type-safe casts, and compile-checked comments
