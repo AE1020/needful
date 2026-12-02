@@ -918,22 +918,6 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
 #define NEEDFUL_STATIC_ASSERT_DECLTYPE_VALID(expr) NEEDFUL_NOOP
 
 
-/****[[ ENABLEABLE: ARGUMENT TYPE SUBSETTING ]]*******************************
-**
-** Hooks for enhanced builds to SFINAE-constrain which argument types a
-** function accepts.  All no-ops in C: a parameter declared with ENABLEABLE()
-** is just `T name`, and the ENABLE_IF/DISABLE_IF markers vanish.
-*/
-
-#define ENABLE_IF_EXACT_ARG_TYPE(...)
-#define DISABLE_IF_EXACT_ARG_TYPE(...)
-
-#define ENABLE_IF_ARG_CONVERTIBLE_TO(...)   /* C++ override in needful-known */
-#define DISABLE_IF_ARG_CONVERTIBLE_TO(...)  /* C++ override in needful-known */
-
-#define ENABLEABLE(T, name)  T name
-
-
 /****[[ NODISCARD and ALWAYS_INLINE shims ]]**********************************
 **
 ** NEEDFUL_NODISCARD becomes `[[nodiscard]]` in enhanced builds, which is what
