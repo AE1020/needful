@@ -1170,13 +1170,12 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
 
 /*****************************************************************************
 **
-**  PART 4: OPTIONALLY HAVE NEEDFUL_CPP_ENHANCED #undef AND re-#define MACROS
+**  PART 4: VERSIONING CONTRACT BETWEEN needful.h AND needful-enhanced/
+**
+**  Note: Version 1.0.0 will be declared when an external client commits
+**        to using the Needful project, after all amendments are finalized.
 **
 *****************************************************************************/
-
-#if !defined(NEEDFUL_CPP_ENHANCED)
-    #define NEEDFUL_CPP_ENHANCED  0  /* Note: can still be compiled as C++ */
-#endif
 
 #define NEEDFUL_VERSION_MAJOR  0
 #define NEEDFUL_VERSION_MINOR  0
@@ -1191,6 +1190,17 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
         NEEDFUL_VERSION_MINOR, \
         NEEDFUL_VERSION_PATCH \
     )
+
+
+/*****************************************************************************
+**
+**  PART 5: OPTIONALLY HAVE NEEDFUL_CPP_ENHANCED #undef AND re-#define MACROS
+**
+*****************************************************************************/
+
+#if !defined(NEEDFUL_CPP_ENHANCED)
+    #define NEEDFUL_CPP_ENHANCED  0  /* Note: can still be compiled as C++ */
+#endif
 
 #if !defined(NEEDFUL_NEED_USES_WRAPPER)
   #define NEEDFUL_NEED_USES_WRAPPER  NEEDFUL_CPP_ENHANCED
