@@ -82,7 +82,7 @@
 **      Default mode is single-header: no companion files or build changes.
 **
 **   2. For `xxx` aliases of the `needful_xxx` names, define
-**      NEEDFUL_DEFINE_ALL_SHORTHANDS (or per-group NEEDFUL_*_SHORTHANDS)
+**      NEEDFUL_DEFINE_ALL_SHORTHANDS to 1 (or per-group NEEDFUL_*_SHORTHANDS)
 **      before including `needful.h`.
 **
 **   3. For the extra C++ checks, put needful-enhanced/ next to needful.h (it
@@ -90,7 +90,7 @@
 **
 **      https://github.com/metaeducation/needful-enhanced
 **
-**      Then `#define NEEDFUL_CPP_ENHANCED 1` and build as C++11+.  Same
+**      Then define NEEDFUL_CPP_ENHANCED to 1 and build as C++11+.  Same
 **      source, stricter checking.  Use `-Werror` / `/WX` there: must-use
 **      diagnostics (Fallible/Result) are otherwise only warnings.
 **
