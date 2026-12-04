@@ -335,11 +335,17 @@ typedef enum {
 /* Failing is a STATEMENT; there's deliberately no expression form (see
 ** /result#no-make-failure before writing one).
 */
-#define needful_return_fail(...) do { \
+#define NEEDFUL_RETURN_FAIL_WITH(_value_, ...) do { \
     Needful_Assert_Not_Failing(); \
     Needful_Set_Failure(__VA_ARGS__); \
-    return NEEDFUL_RESULT_0; \
+    return _value_; \
 } while (0)
+
+#define needful_return_fail(...) \
+    NEEDFUL_RETURN_FAIL_WITH(NEEDFUL_RESULT_0, __VA_ARGS__)
+
+#define needful_return_fail_struct(T, ...) \
+    NEEDFUL_RETURN_FAIL_WITH((T)needful_struct_0, __VA_ARGS__)
 
 #define needful_panic(...) do { \
     Needful_Assert_Not_Failing(); \
@@ -348,13 +354,19 @@ typedef enum {
 
 #define needful_postfix_extract_result  /* no-op in C build */
 
-#define needful_return_if_failed(_stmt_) \
+#define NEEDFUL_RETURN_IF_FAILED_WITH(_value_, ...) \
     NEEDFUL_SCOPE_GUARD; \
     Needful_Assert_Not_Failing(); \
-    _stmt_  needful_postfix_extract_result; \
+    __VA_ARGS__  needful_postfix_extract_result; \
     if (Needful_Get_Failure()) { \
-        return NEEDFUL_RESULT_0; \
+        return _value_; \
     } NEEDFUL_NOOP  /* force require semicolon at callsite */
+
+#define needful_return_if_failed(_stmt_) \
+    NEEDFUL_RETURN_IF_FAILED_WITH(NEEDFUL_RESULT_0, _stmt_)
+
+#define needful_return_if_failed_struct(T, _stmt_) \
+    NEEDFUL_RETURN_IF_FAILED_WITH((T)needful_struct_0, _stmt_)
 
 #define needful_panic_if_failed(_stmt_) /* reports the error, not abort() */ \
     NEEDFUL_SCOPE_GUARD; \
@@ -1009,9 +1021,12 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
     #define Result /* (T) */             NeedfulResult
 
     #define return_fail /* (...) */      needful_return_fail
+    #define return_fail_struct /* (T, ...) */ needful_return_fail_struct
     #define panic /* (...) */            needful_panic
 
     #define return_if_failed /* (stmt) */    needful_return_if_failed
+    #define return_if_failed_struct /* (T, stmt) */ \
+        needful_return_if_failed_struct
     #define panic_if_failed /* (stmt) */     needful_panic_if_failed
     #define assert_not_failed /* (stmt) */   needful_assert_not_failed
     #define catch_if_failed /* (decl) {} */  needful_catch_if_failed
