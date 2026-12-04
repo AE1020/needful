@@ -311,7 +311,8 @@ typedef enum {
 **
 ** Error propagation like Rust's `Result<T,E>`, in plain C (no exceptions or
 ** setjmp/longjmp).  return_if_failed() propagates; catch_if_failed() scopes
-** a catch variable and supports `else`.
+** a catch variable.  A dropped failure can survive into the next call when
+** assertions are disabled.  /result#dropped-result
 **
 ** Your project supplies the failure storage, as four hooks:
 **
