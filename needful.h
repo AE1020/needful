@@ -370,7 +370,10 @@ typedef enum {
     _stmt_ needful_postfix_extract_result; \
     Needful_Assert_Not_Failing()
 
-/* The `for` only scopes the declaration, and runs once.  But being a loop,
+/* Brace any enclosing branch or loop whose body uses this macro, as caller's
+** statement ends at the first semicolon.  /result#catch-needs-braces
+**
+** The `for` scopes the declaration and runs once on failure.  Being a loop,
 ** `break` or `continue` in the handler exit *it*, and not any loop of yours
 ** enclosing it: use `goto` or `return`.  /result#catch-is-a-loop
 */
@@ -379,8 +382,8 @@ typedef enum {
     for (_decl_ = Needful_Get_Failure(), \
             *_needful_slot_ = NEEDFUL_NULLPTR, \
             **_needful_once_ = NEEDFUL_NULLPTR; \
-            !_needful_once_; _needful_once_ = &_needful_slot_) \
-      if (Needful_Test_And_Clear_Failure()) /* allow else clause to attach */
+            !_needful_once_ && Needful_Test_And_Clear_Failure(); \
+            _needful_once_ = &_needful_slot_) \
         /* {body} implicitly picked up after macro by for, decl is scoped */
 
 #define needful_extract_failure(_expr_) \
