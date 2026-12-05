@@ -895,8 +895,9 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
 
 /****[[ STATIC_ASSERT, STATIC_IGNORE, STATIC_FAIL ]]**************************
 **
-** STATIC_ASSERT is _Static_assert in C11 and static_assert in C++; it is a
-** no-op in earlier C. STATIC_FAIL still fails earlier C, without a message.
+** STATIC_ASSERT is _Static_assert in C11 and static_assert in C++.  Earlier
+** C gets a shim that can't silently pass.  /faq#static-assert-pre-c11
+** STATIC_FAIL also fails earlier C.  Neither has a message there.
 ** ASSERT_LVALUE rejects temporaries; DECLTYPE checks support comment macros.
 */
 
@@ -909,9 +910,14 @@ NEEDFUL_NORETURN static inline void needful_dead_end_inline(void) {
 #elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
     #define NEEDFUL_STATIC_ASSERT(cond) \
         _Static_assert((cond), #cond)
-#else
+#elif defined(_MSC_VER) && !defined(__clang__)  /* no VLAs: array is safe */
     #define NEEDFUL_STATIC_ASSERT(cond) \
-        NEEDFUL_STATIC_IGNORE(cond)  /* pre-C11 C version is a no-op */
+        typedef char NEEDFUL_UNIQUE_NAME(needful_static_assert_)[ \
+            (cond) ? 1 : -1]
+#else  /* bit-field width must be constant: can't decay to a VLA and pass */
+    #define NEEDFUL_STATIC_ASSERT(cond) \
+        extern int (*needful_static_assert_(void))[sizeof(struct { \
+            unsigned int needful_bit_ : (cond) ? 1 : -1; })]
 #endif
 
 #define NEEDFUL_STATIC_ASSERT_NOT(cond) \
