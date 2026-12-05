@@ -75,9 +75,11 @@ use-after-free or a buffer overrun. The site lists that and the other
    submodules and nothing else to fetch.
 
 2. Opt into the short names (`Option`, `unwrap`, ...) by defining
-   `NEEDFUL_DEFINE_ALL_SHORTHANDS` before the include. Without that, everything
-   is spelled `NeedfulOption`, `needful_unwrap`, and so on, and collides with
-   nothing.
+   `NEEDFUL_DEFINE_ALL_SHORTHANDS` before the include. Without that, every
+   name has `needful` in it (`NeedfulOption`, `needful_unwrap`,
+   `Corrupt_If_Needful`, ...) and stays out of your way. The one exception is
+   `nullptr`, which pre-C23 C gets as a macro unless you set
+   `NEEDFUL_NO_NULLPTR_SHIM` to `1` ([why][nullptr]).
 
 3. For the checked build, clone [needful-enhanced][needful-enhanced-repo] next
    to `needful.h` (leave it out of your repository), then compile as C++ with
@@ -108,6 +110,7 @@ MIT. See [LICENSE](LICENSE).
 
 [needful-h-raw]: https://raw.githubusercontent.com/metaeducation/needful/refs/heads/main/needful.h
 [needful-enhanced-repo]: https://github.com/metaeducation/needful-enhanced/
+[nullptr]: https://needful.metaeducation.com/setup#nullptr
 [setup]: https://needful.metaeducation.com/setup
 [result]: https://needful.metaeducation.com/result
 [contra]: https://needful.metaeducation.com/contra

@@ -30,7 +30,8 @@
 **         Use_Foo(unwrap foo);            // ok, and null-checked
 **
 ** (Those short names are opt-in, see step 2 below.  Out of the box, they're
-** `NeedfulOption(Foo*)` and `needful_unwrap`, so nothing collides.)
+** `NeedfulOption(Foo*)` and `needful_unwrap`: every name has `needful` in it,
+** bar a `nullptr` for pre-C23 C that NEEDFUL_NO_NULLPTR_SHIM turns off.)
 **
 ** Your C code stays C.  A C++ compiler can just *check* it harder.
 **
